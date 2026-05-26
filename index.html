@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Valentine Letter</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Love Letter</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
@@ -18,133 +19,145 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    background:#1f1833;
+    background:#1d1733;
     overflow:hidden;
 }
 
-/* Hearts Background */
+/* FLOATING HEARTS */
+
 .hearts{
     position:absolute;
     width:100%;
     height:100%;
-    overflow:hidden;
 }
 
 .hearts span{
     position:absolute;
-    color:#ff7aa2;
-    animation:float 10s linear infinite;
-    font-size:14px;
+    bottom:-20px;
+    color:#ff7da8;
+    animation:float linear infinite;
 }
 
 @keyframes float{
-    0%{
-        transform:translateY(100vh);
-        opacity:0;
-    }
-    100%{
-        transform:translateY(-10vh);
+    from{
+        transform:translateY(0);
         opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
     }
 }
 
+/* WINDOW */
+
 .window{
-    width:320px;
-    background:#f7cbd6;
-    border:6px solid #d37b94;
+    width:340px;
+    background:#ffd6e2;
+    border:6px solid #d77797;
+    border-radius:12px;
     padding:15px;
-    text-align:center;
     position:relative;
-    border-radius:10px;
-    box-shadow:0 0 20px rgba(0,0,0,0.3);
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
 }
 
 .topbar{
     display:flex;
     justify-content:space-between;
+    align-items:center;
     margin-bottom:15px;
-    color:#a34f6c;
+    color:#a04367;
     font-weight:bold;
+    font-size:18px;
 }
 
 .hearts-top{
-    display:flex;
-    justify-content:center;
-    gap:15px;
-    margin-bottom:15px;
+    text-align:center;
     font-size:22px;
-    color:#d94b7d;
+    margin-bottom:10px;
+    color:#ff4f87;
 }
 
-h2{
+.title{
+    text-align:center;
+    color:#7d3550;
     margin-bottom:10px;
-    color:#6b2e46;
+    font-size:22px;
 }
+
+/* CAT */
 
 .cat{
-    width:120px;
-    margin:10px auto;
+    width:170px;
     display:block;
-    animation:bounce 2s infinite;
+    margin:auto;
 }
 
-@keyframes bounce{
-    0%,100%{
-        transform:translateY(0);
-    }
-    50%{
-        transform:translateY(-10px);
-    }
-}
+/* BUTTONS */
 
 .buttons{
-    margin-top:15px;
     display:flex;
     justify-content:center;
     gap:20px;
-    position:relative;
+    margin-top:20px;
 }
 
 button{
-    padding:10px 20px;
     border:none;
+    padding:10px 25px;
+    border-radius:10px;
     cursor:pointer;
-    font-size:16px;
-    border-radius:8px;
-    transition:.2s;
+    font-size:17px;
+    transition:0.2s;
 }
 
 #yes{
-    background:#ff5e8a;
+    background:#ff4f87;
     color:white;
 }
 
 #yes:hover{
-    transform:scale(1.1);
+    transform:scale(1.08);
 }
 
 #no{
     background:white;
-    color:#ff5e8a;
-    position:absolute;
-    right:20px;
+    color:#ff4f87;
 }
+
+/* MESSAGE */
 
 .result{
     margin-top:20px;
-    font-size:18px;
-    color:#6b2e46;
+    text-align:center;
+    color:#7d3550;
+    font-size:20px;
     display:none;
+    animation:pop 0.5s ease;
 }
+
+@keyframes pop{
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- HEARTS -->
 <div class="hearts"></div>
 
+<!-- WINDOW -->
 <div class="window">
-    
+
     <div class="topbar">
         <span>LOVE</span>
         <span>✕</span>
@@ -154,48 +167,116 @@ button{
         ❤️ ❤️ ❤️
     </div>
 
-    <h2>Will you be my Valentine?</h2>
+    <div class="title">
+        Will you be my Valentine?
+    </div>
 
-    <img class="cat" src="https://media.tenor.com/6Z6W4N9w5HAAAAAi/cat-heart.gif">
+    <!-- MOVING KISSING CAT -->
+    <img class="cat"
+    src="https://media.tenor.com/BT0M7dx8k6MAAAAi/cat-love.gif">
 
+    <!-- BUTTONS -->
     <div class="buttons">
         <button id="yes">YES</button>
         <button id="no">NO</button>
     </div>
 
+    <!-- RESULT -->
     <div class="result" id="result">
-        YAYYY 💖 SEE YOU ON VALENTINE'S DAY!
+        YAYYY 💖<br>
+        SEE YOU ON VALENTINE'S DAY!
     </div>
 
 </div>
 
 <script>
 
-// Floating Hearts
+/* FLOATING HEARTS */
+
 const hearts = document.querySelector(".hearts");
 
-for(let i=0;i<50;i++){
+for(let i=0;i<60;i++){
+
     let heart = document.createElement("span");
+
     heart.innerHTML = "❤";
+
     heart.style.left = Math.random()*100 + "vw";
-    heart.style.animationDuration = (Math.random()*5+5) + "s";
-    heart.style.fontSize = (Math.random()*10+10) + "px";
+
+    heart.style.fontSize = (Math.random()*20+10)+"px";
+
+    heart.style.animationDuration = (Math.random()*5+5)+"s";
+
     hearts.appendChild(heart);
 }
 
-// No button dodges cursor
+/* YES BUTTON */
+
+const yesBtn = document.getElementById("yes");
 const noBtn = document.getElementById("no");
+const result = document.getElementById("result");
 
-noBtn.addEventListener("mouseover", () => {
-    const x = Math.floor(Math.random()*250) - 100;
-    const y = Math.floor(Math.random()*150) - 50;
+/* SPAM SAFE */
 
-    noBtn.style.transform = `translate(${x}px, ${y}px)`;
-});
+let clicked = false;
 
-// Yes button
-document.getElementById("yes").onclick = () => {
-    document.getElementById("result").style.display = "block";
+yesBtn.onclick = () => {
+
+    if(clicked) return;
+
+    clicked = true;
+
+    result.style.display = "block";
+
+    yesBtn.innerHTML = "LOVE YOU 💖";
+
+    noBtn.innerHTML = "😭";
+
+    // HEART EXPLOSION
+
+    for(let i=0;i<30;i++){
+
+        let heart = document.createElement("span");
+
+        heart.innerHTML = "💖";
+
+        heart.style.position = "fixed";
+        heart.style.left = (window.innerWidth/2)+"px";
+        heart.style.top = (window.innerHeight/2)+"px";
+        heart.style.fontSize = "25px";
+        heart.style.pointerEvents = "none";
+
+        document.body.appendChild(heart);
+
+        let x = (Math.random()-0.5)*600;
+        let y = (Math.random()-0.5)*600;
+
+        heart.animate([
+            {
+                transform:'translate(0,0)',
+                opacity:1
+            },
+            {
+                transform:`translate(${x}px, ${y}px)`,
+                opacity:0
+            }
+        ],{
+            duration:1500
+        });
+
+        setTimeout(()=>{
+            heart.remove();
+        },1500);
+    }
+};
+
+/* NO BUTTON */
+
+noBtn.onclick = () => {
+
+    noBtn.innerHTML = "NO 😭";
+
+    alert("AWWWW 💔");
 };
 
 </script>
